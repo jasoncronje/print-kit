@@ -22,6 +22,7 @@ I hope it helps your workflow and your 3D printing journey.
 - **Fit tests.** Small, fast test prints for snaps, pockets and plugs, with the results remembered for next time.
 - **Model checks.** Every part is checked for bed fit, a flat first layer, overhangs and collisions.
 - **3D viewer.** Spin, explode and measure your model, see print plates on your bed, and open them in your slicer.
+- **Listing renders.** Product shots of your model for MakerWorld or anywhere else, plus a guided MakerWorld draft.
 - **Gridfinity bins.** Trace a tool from a photo and get a bin with a pocket shaped to fit it.
 
 ## Made with print-kit
@@ -153,8 +154,8 @@ run `/print-kit:setup` again, or install it yourself with `npm install -g portle
 <summary><b>What goes online</b></summary>
 
 Your models, measurements and profile stay on your computer. The viewer runs there too and
-can't be reached from outside it. Two things go online: the pages load their fonts from Google
-Fonts, and setup downloads OpenSCAD if you ask it to.
+can't be reached from outside it. Three things go online: the pages load their fonts from Google
+Fonts, the listing renderer loads three.js from jsDelivr, and setup downloads OpenSCAD if you ask it to.
 
 </details>
 

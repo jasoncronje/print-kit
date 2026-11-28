@@ -9,6 +9,8 @@
   maker dimensional drawings for phones, coincident-face and bent-path checks, OrcaSlicer
   single-instance behaviour, MakerWorld plate thumbnails ("Print Plates (0)"), upload and
   print-profile steps.
+- print-viewer: MakerWorld rejects upload 3MFs with user printer or filament presets; build them
+  with system presets. README lists listing renders and notes the renderer loads three.js online.
 
 ## 2026-11-16
 - Install is one prompt to paste into Claude Code. It points at the new `INSTALL.md`, which tells

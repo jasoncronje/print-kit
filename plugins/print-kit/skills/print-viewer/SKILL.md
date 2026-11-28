@@ -166,7 +166,8 @@ lines, soft shadows, ambient occlusion, a radial backdrop and 2x supersampling.
 4. **Render.** From the workspace root, start `python3 T/render/serve.py` in the background (through
    Portless when it's installed), open `<url>/render.html?project=<project>&all=1` in a browser tab.
    The tab title becomes `done` and the PNGs land in `<project>/makerworld/renders/`. One shot:
-   `&shot=<name>&save=1`; quick preview: `&ss=1`. Look at every image, fix framing, render again.
+   `&shot=<name>&save=1`; quick preview: `&ss=1`. The page loads three.js from jsDelivr, so it
+   needs a network connection. Look at every image, fix framing, render again.
 5. **Upload as JPEG** (quality 92) into `makerworld/upload/`: the PNGs are large.
 6. **Check every image** at full size before upload: the phone on the correct half, nothing cut off
    by the frame, the cable smooth, the accessory visible in at least one shot without the device.
@@ -201,8 +202,9 @@ lines, soft shadows, ambient occlusion, a radial backdrop and 2x supersampling.
 - **Print profile step:** a name that says what differs ("0.2mm layer, 2 walls, 15% infill"), at least
   one real print photo, a short description (nozzle, material, layers, walls, infill, supports, plate,
   post-print steps such as inserts or feet), and Print Plates must read 1 or more (see the 3MF
-  thumbnails note above). Printer compatibility is checked automatically. The "Detected
-  Modifications: filament start/end G-code … stripped" banner is harmless.
+  thumbnails note above). Printer compatibility is checked automatically. A "Detected
+  Modifications: filament start/end G-code … stripped" banner means a user preset is still in the
+  3MF (see system presets above); rebuild it before Publish.
 - "Save to draft" shows a toast that says "Submitted"; it is still a private draft.
 - Fill in everything and **Save to draft**. Ticking the guidelines box and Publish are the user's
   clicks.
