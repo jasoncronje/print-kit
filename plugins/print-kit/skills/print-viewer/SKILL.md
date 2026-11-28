@@ -180,6 +180,11 @@ lines, soft shadows, ambient occlusion, a radial backdrop and 2x supersampling.
 - **Photos:** MakerWorld requires at least 3 real print photos. Re-encode them (e.g. PIL) before upload
   so EXIF, including GPS, is stripped. Covers: a 4:3 web cover and a 3:4 app cover, both real photos.
 - **Renders** go under "Model Pictures": hero, use modes, side, empty, rear, underside.
+- **System presets only in the upload 3MF.** MakerWorld rejects the profile after Publish with
+  "Uploading a 3mf file that contains custom printer types or filament types is not allowed" when
+  the printer or filament is a user preset (a branded filament saved in the slicer). Build the
+  upload 3MF with system presets (e.g. "Bambu PLA Basic @BBL P2S"); process overrides are fine.
+  Then the "Detected Modifications … G-code stripped" banner goes away too.
 - **Files:** the slicer 3MF under "Bambu Studio file" (an OrcaSlicer 3MF is accepted, but custom
   filament start/end G-code is stripped), plus the STL and the `.scad` as raw files.
 - **Title** at most 50 characters. Stands and holders fit Tools › Gadgets. Tags: type each, press Enter.
