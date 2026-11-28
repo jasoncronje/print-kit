@@ -95,5 +95,5 @@ Split long slots into segments with ties so fins don't stand tall and wobble.
 - zsh doesn't word-split `$VAR`: pass flags inline or loop through a function with `"$@"`.
 - Bambu 3MF from a script: meshes are centred on their bbox and the build item places them.
   Support enforcers are `subtype="support_enforcer"` parts. Per-object settings need the extra
-  metadata in the `print-viewer` skill (Slicer settings in a 3MF).
+  metadata in the `slicer-3mf` skill.
 - When an STL changes, regenerate or delete any `.3mf` built from it. A stale one got printed.

@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-11-28
+- Skills split so each does one job: `print-viewer` (viewer only), `slicer-3mf`, `listing-renders`,
+  `publish` (MakerWorld, also `/print-kit:publish`), `measure` and `fit-test` (replaces
+  `measure-and-fit`; `calibration.md` moved to `fit-test/`). House rules and references updated.
 - Listing renders: `tools/render/` (three.js product renderer and a save server) driven by a
   per-project `makerworld/render.json`, with props exported from `makerworld/props.scad`.
 - print-viewer skill: Listing renders and Posting on MakerWorld sections.

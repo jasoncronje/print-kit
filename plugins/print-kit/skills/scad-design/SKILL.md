@@ -16,7 +16,7 @@ prints it). No profile? Run the `setup` skill first.
 0. **Know the history.** On an existing project, read its `CHANGELOG.md` first.
 1. **Know the object.** Look in `data/objects/` first. Missing? Look up specs, drawings or a
    vendor model online, then ask the user to caliper only the sizes that decide the fit
-   (`measure-and-fit` skill). Model with marked `// GUESS` values rather than block on them.
+   (`measure` skill). Model with marked `// GUESS` values rather than block on them.
 2. **Know the use.** Model the object as it's used: with its case, band, cable, accessories, and
    only the parts their unit actually has. Confirm which way it faces (crown up? port down?) with a
    labelled render before building on it.
@@ -100,7 +100,7 @@ Design for what they have; ask before specifying anything else.
 - Their observation of a real print is data. Don't argue with it. Reason from the contact points.
 - Change only what they asked for, on only the items they named. Never alter an approved or traced
   shape without asking.
-- Fit-critical feature? Offer a small, fast test piece first (`measure-and-fit` skill).
+- Fit-critical feature? Offer a small, fast test piece first (`fit-test` skill).
 - Side research (pinouts, part compatibility) can go to a subagent so the design keeps moving.
 
 ## Self-critique at handoff

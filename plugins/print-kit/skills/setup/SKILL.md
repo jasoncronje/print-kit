@@ -152,7 +152,7 @@ After the profile is written, suggest it once, in plain words, as its own messag
 > print-kit the exact gaps your printer needs, so parts fit the first time instead of the
 > second. Want to do it now, later, or skip it?
 
-- **Now**: follow `${CLAUDE_PLUGIN_ROOT}/skills/measure-and-fit/calibration.md` (it copies the
+- **Now**: follow `${CLAUDE_PLUGIN_ROOT}/skills/fit-test/calibration.md` (it copies the
   ready-made piece into `calibration/`, builds it and shows it). Then stop until they say it's
   printed.
 - **Later** or **skip**: fine. Say that fits start from typical values for now, and that

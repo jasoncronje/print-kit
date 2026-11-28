@@ -55,7 +55,7 @@ def calibration(p):
     if done:
         return "- Calibration: done (rows with project `calibration` in fits.csv; see the profile notes)"
     return ("- Calibration: not done, so clearances are typical starting values. When a fit matters, "
-            "offer the calibration print once (`measure-and-fit` skill, calibration.md)")
+            "offer the calibration print once (`fit-test` skill, calibration.md)")
 
 
 def machine():

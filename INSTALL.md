@@ -36,7 +36,7 @@ Call that folder ROOT. More than one: use the newest.
 
 Read `ROOT/skills/setup/SKILL.md` and follow it from start to finish in this session, in the
 folder the user opened. Wherever it says `${CLAUDE_PLUGIN_ROOT}`, use ROOT. Where it points to
-another file in the plugin (for example `skills/measure-and-fit/calibration.md`), read that
+another file in the plugin (for example `skills/fit-test/calibration.md`), read that
 file from ROOT too.
 
 Setup checks for Python and OpenSCAD and offers to install what's missing (no admin rights),

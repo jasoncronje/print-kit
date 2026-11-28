@@ -8,9 +8,13 @@ materials they use, and which rules they switched off. Profile values win over a
 
 - `print-kit:scad-design`: how to design and write any model: clearances, taste, printability,
   mechanisms, checks, self-critique.
-- `print-kit:measure-and-fit`: getting object sizes, fit-test pieces and ladders, recording results.
+- `print-kit:measure`: getting object sizes (specs, maker drawings, caliper pages) and recording them.
+- `print-kit:fit-test`: fit-test pieces and ladders, calibration, recording fit and print results.
 - `print-kit:gridfinity-bin`: the outline-first gate, trace and layout editors, base numbers, pocket finish.
 - `print-kit:print-viewer`: build and show the 3D viewer.
+- `print-kit:slicer-3mf`: slicer 3MFs with supports and per-object settings.
+- `print-kit:listing-renders`: product renders for listings.
+- `print-kit:publish`: post a model on MakerWorld (`/print-kit:publish`).
 - `print-kit:design-reviewer` agent: fresh-eyes review before handoff of a new design or a big change.
 - `print-kit:setup`: create or change the profile.
 - The workspace's data folder (`data/` unless the profile says otherwise): measurements and test

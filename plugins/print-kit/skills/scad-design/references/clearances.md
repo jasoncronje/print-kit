@@ -16,7 +16,7 @@ row. This page is the summary and the rules for when there's no row yet.
 
 Use these only until the user's own `data/fits.csv` has a row for the same kind, nozzle and
 material. They were measured on one printer (a Bambu P2S); others differ. Offer the calibration
-print (`measure-and-fit` skill, `calibration.md`) or a ladder for anything critical. To the
+print (`fit-test` skill, `calibration.md`) or a ladder for anything critical. To the
 user, call them "typical starting values", not someone else's.
 
 ## After calibration
