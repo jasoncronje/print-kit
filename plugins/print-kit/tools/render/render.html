@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing renders</title>
+<style>
+  html, body { margin: 0; background: #222; color: #ddd; font: 13px system-ui, sans-serif; }
+  #out { display: block; max-width: 100vw; max-height: 100vh; margin: 0 auto; }
+  #status { position: fixed; left: 8px; bottom: 8px; opacity: .7; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="out"></canvas>
+<div id="status">loading…</div>
+<script type="module">
+// Product renders for MakerWorld listings, from a project's real STLs.
+// Config: <workspace>/<project>/makerworld/render.json (print-viewer skill, Listing renders).
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+
+const params = new URLSearchParams(location.search);
+const project = params.get('project');
+const SS = Number(params.get('ss') || 2);
+const base = `/${project}/makerworld/`;
+const cfg = await (await fetch(base + 'render.json', { cache: 'no-store' })).json();
+const status = document.getElementById('status');
+const out = document.getElementById('out');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = cfg.exposure ?? 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const envTex = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+function gradientTexture(inner, outer, w, h, radial = true) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = Math.round(512 * h / w);
+  const ctx = c.getContext('2d');
+  const g = radial
+    ? ctx.createRadialGradient(c.width * 0.5, c.height * 0.42, 0, c.width * 0.5, c.height * 0.42, c.width * 0.75)
+    : ctx.createLinearGradient(0, 0, c.width, c.height);
+  g.addColorStop(0, inner); g.addColorStop(1, outer);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Matte PLA with faint layer lines (world z) that fade out before they alias.
+function plaMaterial(color, layer = 0.2) {
+  const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.62, metalness: 0, sheen: 0.25, sheenRoughness: 0.8, sheenColor: 0xffffff });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        {
+          float lz = vWPos.z / ${layer.toFixed(3)};
+          float fw = fwidth(lz);
+          float amp = 0.35 * clamp(1.0 - fw * 1.6, 0.0, 1.0);
+          vec3 upV = normalize((viewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
+          vec3 tang = upV - normal * dot(normal, upV);
+          normal = normalize(normal - tang * cos(6.2831853 * lz) * amp);
+        }`);
+  };
+  return m;
+}
+
+// Screens get a planar-projected gradient (no UVs in an STL).
+function screenMaterial(p) {
+  const m = new THREE.MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveIntensity: p.glow ?? 0.9,
+    roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.0 });
+  const [a, b] = p.gradient || ['#1d2b4a', '#5a3a6e'];
+  const ca = new THREE.Color(a), cb = new THREE.Color(b);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.ca = { value: ca }; sh.uniforms.cb = { value: cb };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform vec3 ca; uniform vec3 cb;')
+      .replace('#include <emissivemap_fragment>', `float gt = clamp((vWPos.x + vWPos.z * 1.2) / 180.0 + 0.5, 0.0, 1.0);
+        totalEmissiveRadiance *= mix(ca, cb, gt);`);
+  };
+  return m;
+}
+
+function material(p) {
+  const color = new THREE.Color(p.color || '#888888');
+  switch (p.material) {
+    case 'pla': return plaMaterial(color, p.layer);
+    case 'metal': return new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: p.roughness ?? 0.32, envMapIntensity: 1.1 });
+    case 'glass': return new THREE.MeshPhysicalMaterial({ color, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.2 });
+    case 'screen': return screenMaterial(p);
+    default: return new THREE.MeshPhysicalMaterial({ color, roughness: p.roughness ?? 0.5, metalness: 0 });
+  }
+}
+
+const loader = new STLLoader();
+const geos = {};
+for (const [name, p] of Object.entries(cfg.parts)) {
+  const stl = await loader.loadAsync(base + p.stl);
+  stl.deleteAttribute('normal');
+  let g = BufferGeometryUtils.mergeVertices(stl, 1e-4);
+  g = BufferGeometryUtils.toCreasedNormals(g, THREE.MathUtils.degToRad(p.crease ?? 32));
+  geos[name] = g;
+}
+
+function buildScene(shot) {
+  const scene = new THREE.Scene();
+  const bg = shot.backdrop || cfg.backdrop || ['#efebe4', '#cfc8bd'];
+  const dark = shot.dark ?? cfg.dark ?? false;   // dark backdrop: stronger rim, darker shadow
+  scene.background = gradientTexture(bg[0], bg[1], shot.w, shot.h);
+  scene.environment = envTex;
+  scene.environmentIntensity = cfg.env ?? 0.55;
+
+  const key = new THREE.DirectionalLight(0xfff4e8, shot.keyI ?? 2.4);
+  key.position.set(...(shot.key || [220, -260, 420]));
+  key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096);
+  Object.assign(key.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 50, far: 1600 });
+  key.shadow.radius = 14; key.shadow.blurSamples = 25; key.shadow.bias = -0.0004;
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xe8f0ff, shot.fill ?? 0.5);
+  fill.position.set(-320, -200, 180);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xdfe8ff, shot.rim ?? (dark ? 1.6 : 0.9));
+  rim.position.set(80, 420, 260);
+  scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6f7480, 0.35));
+
+  if (shot.floor !== false) {
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000),
+      new THREE.ShadowMaterial({ color: dark ? 0x05070a : 0x2a221a, opacity: dark ? 0.55 : 0.38 }));
+    floor.receiveShadow = true;
+    scene.add(floor);
+  }
+  for (const name of shot.show) {
+    const m = new THREE.Mesh(geos[name], material(cfg.parts[name]));
+    m.castShadow = true; m.receiveShadow = true;
+    scene.add(m);
+  }
+  return scene;
+}
+
+function render(shot) {
+  const W = shot.w * SS, H = shot.h * SS;
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  const scene = buildScene(shot);
+  const camera = new THREE.PerspectiveCamera(shot.fov, shot.w / shot.h, 5, 5000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(...shot.cam);
+  camera.lookAt(new THREE.Vector3(...shot.target));
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.setPixelRatio(1);
+  composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, camera));
+  if (params.get('ao') !== '0') {
+    const ao = new GTAOPass(scene, camera, W, H);
+    ao.updateGtaoMaterial({ radius: 6, distanceExponent: 1.5, thickness: 2, scale: 1.0, samples: 16 });
+    ao.blendIntensity = 0.85;
+    composer.addPass(ao);
+  }
+  composer.addPass(new OutputPass());
+  composer.render();
+  out.width = shot.w; out.height = shot.h;
+  const ctx = out.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(renderer.domElement, 0, 0, shot.w, shot.h);
+  composer.dispose(); rt.dispose();
+  return out.toDataURL('image/png');
+}
+
+async function save(name, png) {
+  await fetch('/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project, name, png }) });
+}
+
+window.renderShot = async (name, doSave = false, override = {}) => {
+  const shot = { w: 1600, h: 1200, fov: 26, ...cfg.shots.find((s) => s.name === name), ...override };
+  status.textContent = `rendering ${name}…`;
+  const png = render(shot);
+  if (doSave) await save(name, png);
+  status.textContent = `${name} done`;
+  return 'ok';
+};
+
+if (params.get('all')) {
+  for (const s of cfg.shots) await window.renderShot(s.name, true);
+  status.textContent = 'all saved';
+  document.title = 'done';
+} else {
+  await window.renderShot(params.get('shot') || cfg.shots[0].name, params.get('save') === '1',
+    JSON.parse(params.get('override') || '{}'));
+}
+</script>
+</body>
+</html>

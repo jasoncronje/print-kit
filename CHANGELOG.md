@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28
+- Listing renders: `tools/render/` (three.js product renderer and a save server) driven by a
+  per-project `makerworld/render.json`, with props exported from `makerworld/props.scad`.
+- print-viewer skill: Listing renders and Posting on MakerWorld sections.
+
 ## 2026-11-16
 - Install is one prompt to paste into Claude Code. It points at the new `INSTALL.md`, which tells
   the agent to add the plugin, then follow the setup guide from disk in the same session (skills

@@ -1,6 +1,6 @@
 ---
 name: print-viewer
-description: Build, update or publish a project's interactive 3D viewer (assembled view, pull-apart, split view, measure, X-ray, colour and opacity per part, print plates on the user's bed with overhangs, Open in the user's slicer), and say which nozzle each plate needs. Use whenever the user asks to see a model in 3D, wants a viewer for a new project, or after a model change that the viewer should show.
+description: Build, update or publish a project's interactive 3D viewer (assembled view, pull-apart, split view, measure, X-ray, colour and opacity per part, print plates on the user's bed with overhangs, Open in the user's slicer), and say which nozzle each plate needs. Use whenever the user asks to see a model in 3D, wants a viewer for a new project, or after a model change that the viewer should show. Also product renders and MakerWorld listings: use it for listing renders, marketing images of a model, or posting a model on MakerWorld.
 ---
 
 # 3D print viewer
@@ -129,3 +129,49 @@ For supports or any per-object setting on a plate, build a 3MF rather than click
   or Bambu resets it.
 - Check by slicing it in the app: no "floating cantilever" warning where supports were meant.
 - Opening a 3MF with File > Open Project replaces the user's current plate: say so.
+
+## Listing renders (MakerWorld, marketing)
+
+Don't use OpenSCAD's own renderer for listing images: flat colours and no shadows look cheap next to
+other listings. Use `T/render/render.html`, a three.js product renderer: matte PLA with faint layer
+lines, soft shadows, ambient occlusion, a radial backdrop and 2x supersampling.
+
+1. **Props as STLs in world coordinates.** Write `<project>/makerworld/props.scad`. It includes the
+   model and exports each prop (the device the part holds, its screen, a charger, a cable) as its own
+   STL in `makerworld/props/`, placed with the model's own frame functions so it lands exactly where
+   the part expects it. Give a device a body, a black glass layer (inset 0.8 mm) and a screen
+   (inset 4 mm) so it reads as a real device. For a cable, sample a Bezier finely and hull spheres along
+   it; a few straight hulls look kinked.
+2. **`<project>/makerworld/render.json`:**
+   - `parts`: name → `stl` (relative to `makerworld/`), `material` (`pla`, `plastic`, `metal`, `glass`,
+     or `screen` with `gradient` [two colours] and `glow`), `color`, optional `roughness`.
+   - `backdrop` [inner, outer] and `dark`: light warm (`#efebe4`, `#cfc8bd`) for dark filament; slate
+     (`#3a4452`, `#1c222b`, `"dark": true`) for light filament.
+   - `shots`: `name`, `w`/`h` (default 1600 × 1200), `cam` and `target` (world mm, z up, front is −y),
+     `fov`, `show` (part names); optional `key` light position, `rim`, `"floor": false` for an underside.
+3. **Shots.** Hero in use (4:3, front-left, from above); the same as a 3:4 portrait for the app cover;
+   each use mode; empty with the accessory; side profile; rear (cable exit); underside (feet).
+   Keep the subject at about half the frame, nothing cropped.
+4. **Render.** From the workspace root, start `python3 T/render/serve.py` in the background (through
+   Portless when it's installed), open `<url>/render.html?project=<project>&all=1` in a browser tab.
+   The tab title becomes `done` and the PNGs land in `<project>/makerworld/renders/`. One shot:
+   `&shot=<name>&save=1`; quick preview: `&ss=1`. Look at every image, fix framing, render again.
+5. **Upload as JPEG** (quality 92) into `makerworld/upload/`: the PNGs are large.
+
+## Posting on MakerWorld
+
+- **Listing folder** `<project>/makerworld/`: `listing.md` (title, tags, description, what you need,
+  assembly, print settings, image order), `images/` (the user's photos), `renders/`, `upload/`, `files/`.
+- **Photos:** MakerWorld requires at least 3 real print photos. Re-encode them (e.g. PIL) before upload
+  so EXIF, including GPS, is stripped. Covers: a 4:3 web cover and a 3:4 app cover, both real photos.
+- **Renders** go under "Model Pictures": hero, use modes, side, empty, rear, underside.
+- **Files:** the slicer 3MF under "Bambu Studio file" (an OrcaSlicer 3MF is accepted, but custom
+  filament start/end G-code is stripped), plus the STL and the `.scad` as raw files.
+- **Title** at most 50 characters. Stands and holders fit Tools › Gadgets. Tags: type each, press Enter.
+- **Description:** set it in one go through the editor
+  (`document.querySelector('.ck-editor__editable').ckeditorInstance.setData(html)`), with short headings
+  and lists: why it exists, fit and use modes, details, what you need, assembly, print settings.
+  Plain and factual. End with a credit line linking print-kit (https://github.com/jasoncronje/print-kit).
+- **Original or remix, and the licence, are the user's call.** If the design reuses dimensions
+  measured from someone else's model, mention it once.
+- Fill in the draft and **Save to draft**. Publishing and the print profile step are the user's clicks.
