@@ -44,6 +44,13 @@ when the user corrects a design, suggest adding the rule there.
 
 - **Solid, not hollow.** Fill the gaps between pockets and walls. Never hollow to save plastic.
   "ever heard of infill my guy? lol"
+- **But no mass where nothing needs it.** Shape follows what each region holds up: where nothing
+  rests (the half of a stand away from the charger), drop to a low shoulder instead of carrying the
+  full block across. A big block (hundreds of cm³) can be hollowed underneath with an open-bottom
+  tunnel whose roofs are 45° or steeper, so it still prints without supports. A phone stand went
+  479 → 232 cm³ this way after the user asked why the plastic was there at all.
+- **Only add a relief for something that sticks out.** Check the drawing before cutting a groove
+  for a hinge, button or bump; a flush hinge needs nothing, and the groove reads as a flaw.
 - **Hide cables and mechanics**: an internal duct, a hidden rear bulge, a buttress narrower and
   lower than the backrest. No visible notch for a cable end.
 - **Cables leave through the middle of the back.**

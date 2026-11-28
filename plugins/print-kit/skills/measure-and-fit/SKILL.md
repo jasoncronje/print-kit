@@ -14,7 +14,11 @@ a standoff 11.75 not 11.5.
 
 1. **Check `data/objects/`** for the object.
 2. **Look online first.** Find specs, drawings, a vendor STEP/STL or a teardown. Note the source
-   (`"source": "spec", "ref": "<url>"`).
+   (`"source": "spec", "ref": "<url>"`). Phones and tablets: the maker's accessory dimensional
+   drawings (Apple publishes PDFs for every iPhone, iPad and Watch under the Accessory Design
+   Guidelines on developer.apple.com) give outline, thickness, corner radius, camera plateau and
+   MagSafe coil centre. Render the PDF pages to images to read them. Do this before asking the user
+   to measure anything a drawing already gives.
 3. **Don't block.** Model with `// GUESS` values and keep a list of what's still needed.
 4. **Ask for calipers only on the sizes that decide the fit**: pocket width and height, plug heads,
    board thickness, anything a spec might get wrong. Always measure the object's height before setting
@@ -49,6 +53,10 @@ answers: `calibration.md` in this folder.
 Offer one before the full part whenever a fit is critical (profile rule `fit_test_first`). The user
 may skip it: that's their call.
 
+- **Skip it when the geometry is already proven.** Reusing a pocket copied number-for-number from a
+  part the user has printed and likes (crush ribs, mouth chamfer, cord slot) needs no new test unless
+  the print orientation of that feature changed; say what changed and what the small risk is, don't
+  push a test the user sees as pointless.
 - **It tests something calipers can't**: a clearance, a snap, a proud height, a seat. If calipers would
   answer it, don't print it.
 - **Cut from the real part**: `intersection(){ real_part(); box; }`, so it carries the real geometry,

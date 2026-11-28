@@ -74,6 +74,15 @@ Split long slots into segments with ties so fins don't stand tall and wobble.
 (1.6 mm, 0.6 deep) to tell variants apart; mark the current value with a dot. Export loop:
 `-D "key_trim=-$(( (n - 1) * 5 ))/100" -D "key_dots=$n"`.
 
+- Coincident faces break manifold export: a foot column whose side touched a tunnel wall gave
+  "1 bad edge". Move one of them by 1–2 mm rather than to the exact face.
+- A path check for something pushed through a bent channel (a plug down a slot, then a shaft) is
+  one `hull()` per straight leg, not one hull over the whole path: the single hull cut the corner
+  and reported a false clash.
+- Lay out a tilted part in its own face frame (`to_world() = translate(...) rotate([lean,0,0])`)
+  with small helper functions for the world y/z of a face point; every cut, prop and check then
+  uses the same numbers.
+
 ## Export and render
 
 - `openscad -D 'part="bin"' --export-format binstl -o stl/bin.stl model.scad`. Sandbox off.

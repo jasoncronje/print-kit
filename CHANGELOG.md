@@ -4,6 +4,11 @@
 - Listing renders: `tools/render/` (three.js product renderer and a save server) driven by a
   per-project `makerworld/render.json`, with props exported from `makerworld/props.scad`.
 - print-viewer skill: Listing renders and Posting on MakerWorld sections.
+- Lessons from the iPhone Duo stand: no bulk where nothing rests (shoulders, hollow big blocks with
+  45°+ roofs), reliefs only for parts that protrude, skip fit tests for proven copied geometry,
+  maker dimensional drawings for phones, coincident-face and bent-path checks, OrcaSlicer
+  single-instance behaviour, MakerWorld plate thumbnails ("Print Plates (0)"), upload and
+  print-profile steps.
 
 ## 2026-11-16
 - Install is one prompt to paste into Claude Code. It points at the new `INSTALL.md`, which tells

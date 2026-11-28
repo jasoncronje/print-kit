@@ -129,6 +129,17 @@ For supports or any per-object setting on a plate, build a 3MF rather than click
   or Bambu resets it.
 - Check by slicing it in the app: no "floating cantilever" warning where supports were meant.
 - Opening a 3MF with File > Open Project replaces the user's current plate: say so.
+- OrcaSlicer runs single-instance: opening a 3MF from the command line replaces the open project
+  without asking. Check the window title for a `*` (unsaved) first. When a project is already open
+  it shows a "Drop project file" dialog whose buttons aren't in the accessibility tree; tell the user
+  to pick "Open as project". Orca's CLI (`--slice 0 --export-3mf`) failed with only "run found
+  error"; don't sink time into it.
+- A scripted 3MF slices fine but has no plate thumbnails. MakerWorld then shows "Print Plates (0)"
+  and can't publish the profile. Add `Metadata/plate_1.png`, `plate_no_light_1.png`, `top_1.png`,
+  `pick_1.png` (512 × 512 PNGs; a render works), `Metadata/plate_1.json` (bed-space `bbox_all`,
+  `bbox_objects`, `nozzle_diameter`, `version: 2`), the matching `thumbnail_file`,
+  `thumbnail_no_light_file`, `top_file` and `pick_file` keys in the plate block of
+  `model_settings.config`, and `png`/`json` defaults in `[Content_Types].xml`.
 
 ## Listing renders (MakerWorld, marketing)
 
@@ -157,6 +168,10 @@ lines, soft shadows, ambient occlusion, a radial backdrop and 2x supersampling.
    The tab title becomes `done` and the PNGs land in `<project>/makerworld/renders/`. One shot:
    `&shot=<name>&save=1`; quick preview: `&ss=1`. Look at every image, fix framing, render again.
 5. **Upload as JPEG** (quality 92) into `makerworld/upload/`: the PNGs are large.
+6. **Check every image** at full size before upload: the phone on the correct half, nothing cut off
+   by the frame, the cable smooth, the accessory visible in at least one shot without the device.
+   A flat, over-saturated screen gradient looks like a tablet; keep it dark (`#1b2a55`→`#7a4a8a`,
+   glow about 0.85) behind a black glass bezel.
 
 ## Posting on MakerWorld
 
@@ -174,4 +189,15 @@ lines, soft shadows, ambient occlusion, a radial backdrop and 2x supersampling.
   Plain and factual. End with a credit line linking print-kit (https://github.com/jasoncronje/print-kit).
 - **Original or remix, and the licence, are the user's call.** If the design reuses dimensions
   measured from someone else's model, mention it once.
-- Fill in the draft and **Save to draft**. Publishing and the print profile step are the user's clicks.
+- **Upload by file input**, never the picker: find each hidden `file-input` (covers 4:3 and 3:4,
+  real photos, model pictures, raw files, the 3MF) and set the files on it. Covers open a crop
+  dialog; confirm it. Keep one upload call under about 10 MB (JPEG, not PNG).
+- Removing a picture asks "Delete image?"; confirm each. They shift left after each delete.
+- **Print profile step:** a name that says what differs ("0.2mm layer, 2 walls, 15% infill"), at least
+  one real print photo, a short description (nozzle, material, layers, walls, infill, supports, plate,
+  post-print steps such as inserts or feet), and Print Plates must read 1 or more (see the 3MF
+  thumbnails note above). Printer compatibility is checked automatically. The "Detected
+  Modifications: filament start/end G-code … stripped" banner is harmless.
+- "Save to draft" shows a toast that says "Submitted"; it is still a private draft.
+- Fill in everything and **Save to draft**. Ticking the guidelines box and Publish are the user's
+  clicks.

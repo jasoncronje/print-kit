@@ -65,6 +65,9 @@ The profile's `taste` list wins over this one. Default house taste:
 - Centre things on what they belong to: labels, holes, lips, cable exits.
 - Hide cables and mechanics. Cables leave through the middle of the back.
 - Solid, not hollow: infill saves the plastic. Spend spare room on thicker walls, not bigger pockets.
+  But don't carry bulk where nothing rests: cut back to a shoulder, or hollow a big block with
+  45°+ roofs ([taste.md](references/taste.md)).
+- Relief cuts only for features that actually protrude (check the drawing).
 - Add-ons match the host's edge language (chamfers stay chamfers). Square-cut tape gets square
   recesses.
 - Cradle, don't trap: open sculpted seats the object lifts straight out of.
