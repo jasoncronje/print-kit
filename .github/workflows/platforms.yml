@@ -66,6 +66,9 @@ jobs:
           $PY $T/check_scad.py tests/sample/calibration
           $PY $T/make_viewer.py tests/sample/calibration
 
+      - name: plugin.json version matches the changelog
+        run: $PY tests/version_test.py
+
       - name: Trace and layout editors build, serve and save
         run: $PY tests/editors_test.py
 

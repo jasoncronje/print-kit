@@ -1,8 +1,15 @@
 # Changelog
 
-## 2026-11-28
-- 0.2.0: version bump so installed copies pick up the new skills; plugin description mentions
-  listing renders and MakerWorld.
+Versions follow [semver](https://semver.org): major for changes that break a workspace (profile
+format, removed or renamed commands once 1.0), minor for new skills or features, patch for fixes and
+wording. Release steps are in `CLAUDE.md`.
+
+## Unreleased
+
+## 0.2.0 (2026-11-28)
+- Versioning: releases follow semver; this file is grouped by version with an Unreleased section,
+  each release is tagged `vX.Y.Z`, and a test checks `plugin.json` matches the newest release here.
+- Plugin description mentions listing renders and MakerWorld.
 - Skills split so each does one job: `print-viewer` (viewer only), `slicer-3mf`, `listing-renders`,
   `publish` (MakerWorld, also `/print-kit:publish`), `measure` and `fit-test` (replaces
   `measure-and-fit`; `calibration.md` moved to `fit-test/`). House rules and references updated.
@@ -17,7 +24,9 @@
 - print-viewer: MakerWorld rejects upload 3MFs with user printer or filament presets; build them
   with system presets. README lists listing renders and notes the renderer loads three.js online.
 
-## 2026-11-16
+## 0.1.0 (2026-11-16)
+
+### 2026-11-16
 - Install is one prompt to paste into Claude Code. It points at the new `INSTALL.md`, which tells
   the agent to add the plugin, then follow the setup guide from disk in the same session (skills
   only load after a restart). The three per-system guides became one collapsed "Install by hand".
@@ -44,7 +53,7 @@
   the profile and asks before writing. It no longer uses multiple-choice menus or offers printer
   models to pick from: a first run listed only Bambu printers because Bambu Studio was installed.
 
-## 2026-11-13
+### 2026-11-13
 - Tests: `tests/editors_test.py` and a sample `bit-bin` build the photo-trace and layout editors,
   serve them, save through the server and rebuild from the saved trace. Runs in CI on all three
   systems. The pages' own drawing code still has no browser test.
@@ -67,7 +76,7 @@
 - README: install is one numbered guide per system, folded by default; a 3D viewer section with a
   screenshot.
 
-## 2026-11-12
+### 2026-11-12
 - Windows and Ubuntu support, tested in CI (`.github/workflows/platforms.yml`: fresh macOS, Windows/Git Bash
   and Ubuntu runners install OpenSCAD, check and view `tests/sample/coaster`, run the session hook).
 - `scripts/py.sh` finds a working Python 3.9+ (python3, python, py -3), skipping macOS's pre-CLT stub and
