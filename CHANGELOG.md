@@ -5,6 +5,8 @@ format, removed or renamed commands once 1.0), minor for new skills or features,
 wording. Release steps are in `CLAUDE.md`.
 
 ## Unreleased
+- README: a Commands table, a "New in 0.2.0" banner, and listing renders and MakerWorld
+  publishing checked off on the roadmap.
 
 ## 0.2.0 (2026-11-28)
 - Versioning: releases follow semver; this file is grouped by version with an Unreleased section,

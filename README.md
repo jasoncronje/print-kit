@@ -3,6 +3,12 @@
   <img alt="print-kit: OpenSCAD parts for your own 3D printer" src="brand/banner/banner-light.svg" width="100%">
 </picture>
 
+> [!TIP]
+> **New in 0.2.0:** product renders of your model for listings (`/print-kit:listing-renders`),
+> a guided MakerWorld draft (`/print-kit:publish`), slicer 3MFs that keep supports and per-object
+> settings (`/print-kit:slicer-3mf`), and one skill per job, so each is also a command.
+> [What changed](CHANGELOG.md)
+
 **Design real, printable parts with AI, for the printer on your desk.**
 
 print-kit is a Claude Code plugin that teaches Claude how to design new parts and modify
@@ -24,6 +30,22 @@ I hope it helps your workflow and your 3D printing journey.
 - **3D viewer.** Spin, explode and measure your model, see print plates on your bed, and open them in your slicer.
 - **Listing renders.** Product shots of your model for MakerWorld or anywhere else, plus a guided MakerWorld draft.
 - **Gridfinity bins.** Trace a tool from a photo and get a bin with a pocket shaped to fit it.
+
+## Commands
+
+Ask in plain words and Claude picks the right skill. Each one is also a command:
+
+| Command | What it does |
+| --- | --- |
+| `/print-kit:setup` | Set up or change your printer, slicer and materials profile. |
+| `/print-kit:scad-design` | Design or change a part: clearances, printable shapes, checks, self-critique. |
+| `/print-kit:measure` | Get an object's real sizes: specs, maker drawings, a caliper page. |
+| `/print-kit:fit-test` | Small test prints and clearance ladders, calibration, recording what fit. |
+| `/print-kit:gridfinity-bin` | A Gridfinity bin traced from a photo of your tool. |
+| `/print-kit:print-viewer` | Build and open the 3D viewer with print plates. |
+| `/print-kit:slicer-3mf` | A slicer 3MF with supports, brims and per-object settings. |
+| `/print-kit:listing-renders` | Product renders for MakerWorld or anywhere else. |
+| `/print-kit:publish` | Fill in a MakerWorld draft. Publishing stays your click. |
 
 ## Made with print-kit
 
@@ -234,6 +256,8 @@ my-prints/
 
 Planned, roughly in this order. Nothing here has a date.
 
+- [x] **Listing renders and MakerWorld publishing** (0.2.0). Product shots of your model, and a
+      guided MakerWorld draft with photos, renders, files and a print profile.
 - [ ] **A Gridfinity command.** One guided flow from "I want a bin for this tool" to a printed bin:
       photo, outline, pocket, grid size.
 - [ ] **More slicers proven.** The slicer button is tested with Bambu Studio on macOS. OrcaSlicer,
