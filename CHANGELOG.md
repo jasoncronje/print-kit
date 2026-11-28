@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-11-28
+- 0.2.0: version bump so installed copies pick up the new skills; plugin description mentions
+  listing renders and MakerWorld.
 - Skills split so each does one job: `print-viewer` (viewer only), `slicer-3mf`, `listing-renders`,
   `publish` (MakerWorld, also `/print-kit:publish`), `measure` and `fit-test` (replaces
   `measure-and-fit`; `calibration.md` moved to `fit-test/`). House rules and references updated.

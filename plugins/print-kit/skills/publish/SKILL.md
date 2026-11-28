@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Post a model on MakerWorld: listing folder, photos, covers, renders, upload 3MF with system presets and plate thumbnails, files, title, tags, description, print profile, save to draft. Publishing is the user's click. Use when the user says publish, post or list a model on MakerWorld, or runs /publish.
+description: Post a model on MakerWorld: listing folder, photos, covers, renders, upload 3MF with system presets and plate thumbnails, files, title, tags, description, print profile, save to draft. Publishing is the user's click. Use when the user says publish, post or list a model on MakerWorld, or runs /print-kit:publish.
 ---
 
 Renders come from the `listing-renders` skill; the upload 3MF from `slicer-3mf`.
